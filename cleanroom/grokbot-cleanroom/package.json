@@ -1,0 +1,20 @@
+{
+  "name": "grokbot-cleanroom",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Clean-room, local-first persistent multi-agent workspace inspired by public Grok Bot behavior.",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "dev": "GROKBOT_LOG_LEVEL=debug node --watch src/server.mjs",
+    "doctor": "node scripts/doctor.mjs",
+    "check": "node scripts/check.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "smoke": "node scripts/smoke.mjs",
+    "demo": "node scripts/demo-state.mjs"
+  },
+  "license": "Apache-2.0"
+}

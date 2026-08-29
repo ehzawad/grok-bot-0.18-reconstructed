@@ -1,0 +1,8 @@
+.git
+.grokbot
+.env
+node_modules
+*.zip
+*.patch
+*.pdf
+Constellation-Implementation-Report.docx

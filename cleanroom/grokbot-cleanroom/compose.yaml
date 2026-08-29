@@ -1,0 +1,18 @@
+services:
+  constellation:
+    build: .
+    ports:
+      - "127.0.0.1:3210:3210"
+    environment:
+      XAI_API_KEY: ${XAI_API_KEY}
+      GROKBOT_MODEL: ${GROKBOT_MODEL:-grok-4.6}
+      GROKBOT_STORE_RESPONSES: ${GROKBOT_STORE_RESPONSES:-true}
+      GROKBOT_ENABLE_WEB_SEARCH: ${GROKBOT_ENABLE_WEB_SEARCH:-true}
+      GROKBOT_ENABLE_X_SEARCH: ${GROKBOT_ENABLE_X_SEARCH:-false}
+      GROKBOT_TRUST_LOCAL_PORT_FORWARD: "true"
+    volumes:
+      - constellation-data:/data
+    restart: unless-stopped
+
+volumes:
+  constellation-data:
