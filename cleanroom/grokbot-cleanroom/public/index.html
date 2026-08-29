@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Constellation - persistent AI teammates</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <aside class="sidebar" aria-label="Bots and groups">
+      <header class="brand-row">
+        <div>
+          <div class="brand">Constellation</div>
+          <div class="brand-subtitle">Persistent AI teammates</div>
+        </div>
+        <button id="new-bot-button" class="icon-button" type="button" aria-label="Create Bot" title="Create Bot">+</button>
+      </header>
+
+      <label class="search-box">
+        <span class="visually-hidden">Search Bots and groups</span>
+        <input id="sidebar-search" type="search" placeholder="Search">
+      </label>
+
+      <div class="sidebar-scroll">
+        <section>
+          <div class="section-heading">
+            <span>Bots</span>
+            <button id="new-bot-inline" class="text-button" type="button">New</button>
+          </div>
+          <div id="bot-list" class="entity-list"></div>
+        </section>
+
+        <section>
+          <div class="section-heading">
+            <span>Groups</span>
+            <button id="new-group-button" class="text-button" type="button">New</button>
+          </div>
+          <div id="group-list" class="entity-list"></div>
+        </section>
+      </div>
+
+      <footer class="sidebar-footer">
+        <button id="settings-button" class="footer-button" type="button">
+          <span class="footer-icon">S</span>
+          <span>Settings</span>
+        </button>
+        <div id="provider-chip" class="provider-chip">Checking provider</div>
+      </footer>
+    </aside>
+
+    <main class="conversation-pane">
+      <header class="conversation-header">
+        <div class="entity-avatar large" id="selected-avatar">C</div>
+        <div class="conversation-title-wrap">
+          <h1 id="selected-title">Constellation</h1>
+          <div id="selected-subtitle" class="conversation-subtitle">Select a Bot or group</div>
+        </div>
+        <div id="selected-status" class="status-pill">Idle</div>
+      </header>
+
+      <div id="configuration-warning" class="configuration-warning hidden">
+        <strong>Model key not configured.</strong>
+        Add <code>XAI_API_KEY</code> to <code>.env</code> and restart. The UI and mock test suite work without a key; real turns do not.
+      </div>
+
+      <section id="message-list" class="message-list" aria-live="polite"></section>
+
+      <form id="composer" class="composer">
+        <textarea id="message-input" rows="1" maxlength="200000" placeholder="Message a teammate" aria-label="Message"></textarea>
+        <div class="composer-toolbar">
+          <div id="composer-context" class="composer-context">No conversation selected</div>
+          <button id="send-button" class="send-button" type="submit" disabled>Send</button>
+        </div>
+      </form>
+    </main>
+
+    <aside class="inspector" aria-label="Computer, routines, skills, approvals and runs">
+      <div class="inspector-tabs" role="tablist">
+        <button class="inspector-tab active" data-tab="computer" type="button">Computer</button>
+        <button class="inspector-tab" data-tab="routines" type="button">Routines</button>
+        <button class="inspector-tab" data-tab="skills" type="button">Skills</button>
+        <button class="inspector-tab" data-tab="approvals" type="button">Approvals</button>
+        <button class="inspector-tab" data-tab="runs" type="button">Runs</button>
+      </div>
+      <div id="inspector-content" class="inspector-content"></div>
+    </aside>
+  </div>
+
+  <div id="toast-region" class="toast-region" aria-live="assertive"></div>
+
+  <dialog id="modal" class="modal">
+    <form id="modal-form" method="dialog">
+      <div class="modal-header">
+        <div>
+          <h2 id="modal-title">Dialog</h2>
+          <p id="modal-description"></p>
+        </div>
+        <button id="modal-close" class="icon-button" type="button" aria-label="Close">x</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+      <div class="modal-actions">
+        <button id="modal-cancel" class="secondary-button" type="button">Cancel</button>
+        <button id="modal-submit" class="primary-button" type="submit">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
